@@ -590,3 +590,57 @@ Input:  0
 
 Output: Passenger count must be positive
 
+
+
+
+
+**DAY13**
+
+**Decisions, Loops and Collections**
+
+
+
+**Knowledge check**
+
+Why is checking 'study\_minutes >= 0' first too broad?
+
+&#x09;In my code, checking study\_minutes >= 0 at the top catches every valid study time, starting with 0, 30, 60, and even 75. Because Python stops at the first True condition, placing study\_minutes >= 0 first prevents the program from ever reaching the more specific branches for "In Progress" or "Completed". Putting study\_minutes == 0 first keeps zero separate from positive study\_minutes
+
+Which branch should run for exactly the target?
+
+&#x09;The Completed branch (study\_minutes >= study\_target) should run when study\_minutes equals or greater than study\_target. I used >= instead of > to ensure that hitting the exact study goal (like 60 out of 60 minutes) counts as "Completed" rather than falling back to "In Progress".
+
+
+
+test scenarios:
+
+&#x09;Test 1 — Not Started 
+
+(study\_minutes = 0, study\_target = 60):
+
+Matches the if study\_minutes == 0: branch
+
+Outputs "Student has not started or completed any minutes.".
+
+
+
+Test 2 — In Progress 
+
+(study\_minutes = 30, study\_target = 60):
+
+Skips study\_minutes == 0 and study\_minutes >= target, reaching the else: branch 
+
+Outputting "Student has not met their target but is in progress.".
+
+
+
+Test 3 — Completed 
+
+(study\_minutes = 75, study\_target = 60):
+
+Tests the exact target boundary on elif study\_minutes >= target:  
+
+Outputs "Student has met or exceeded their target, congratulations!".
+
+
+
