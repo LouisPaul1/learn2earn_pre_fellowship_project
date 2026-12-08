@@ -218,9 +218,9 @@ DAY FIVE(5)
 
 Which details must be saved to calculate totals?
 
-&#x09;a. To calculate total time or total sessions, We must save duration\_minutes(time spent studying) 
+&#x09;a. To calculate total time or total sessions, We must save duration\_minutes(time spent studying)
 
-&#x09;b. learner\_id (to group totals by learner).  
+&#x09;b. learner\_id (to group totals by learner).
 
 &#x09;c. topic also lets us calculate totals per category or subject.
 
@@ -260,7 +260,7 @@ user = {
 
 Why this works:
 
-&#x20;Pattern Recognition \& Abstraction, Both activities share learner\_id, topic, date, and duration\_minutes. 
+&#x20;Pattern Recognition \& Abstraction, Both activities share learner\_id, topic, date, and duration\_minutes.
 
 Adding session\_type lets one model distinguish between study and reading sessions, while distracting details such as location, noise level, or device type are abstracted out.
 
@@ -324,31 +324,31 @@ Practise
 
 &#x20;Five-Step Algorithm
 
-Initialize: 
+Initialize:
 
 &#x09;Set total\_minutes = 0 and accept a list of three daily study-minute entries.
 
 
 
-Check for empty input: 
+Check for empty input:
 
 &#x09;If the list has no entries, stop immediately and output 0.
 
 
 
-Validate each entry: 
+Validate each entry:
 
 &#x09;Loop through the entries one at a time and check whether the entry is a number; if it is text, skip it and record a validation warning.
 
 
 
-Apply the filter rule: 
+Apply the filter rule:
 
 &#x09;If the number is 0 or greater, add it to total\_minutes; if it is negative (less than 0), ignore it.
 
 
 
-Return output: 
+Return output:
 
 &#x09;After checking all entries, return total\_minutes.
 
@@ -430,7 +430,7 @@ A variable is a name that refers to a value. We have different variable types, a
 
 
 
-Why should minutes be numeric?	
+Why should minutes be numeric?
 
 &#x09;Storing minutes as a numeric value (int or float, like 45) rather than text (str, like '45') tells Python to treat it as a quantity instead of a sequence of characters
 
@@ -478,11 +478,11 @@ Output: Study duration in hours: 4hours
 
 **Invalid-Input Failure**
 
-Test input: ninety 
+Test input: ninety
 
 
 
-**Observed behavior:** 
+**Observed behavior:**
 
 When int(input(...)) receives non-numeric text like 'ninety', Python stops immediately and raises a ValueError: invalid literal for int() with base 10: 'ninety'. Why it happens: int() can only convert strings made of valid numeric digits; because 'ninety' contains alphabetic characters, the conversion fails predictably before the division (minutes / 60) ever runs.
 
@@ -524,7 +524,7 @@ How is == different from =?
 
 &#x20; **STRINGS AND CLEAR OUTPUT**
 
-Strings can be combined, trimmed, split and formatted. Readable output helps users understand a program. Strings hold text. strip removes extra spaces at both ends, lower helps compare text regardless of case, and f-strings insert values into readable messages. 
+Strings can be combined, trimmed, split and formatted. Readable output helps users understand a program. Strings hold text. strip removes extra spaces at both ends, lower helps compare text regardless of case, and f-strings insert values into readable messages.
 
 
 
@@ -614,7 +614,7 @@ Which branch should run for exactly the target?
 
 test scenarios:
 
-&#x09;Test 1 — Not Started 
+&#x09;Test 1 — Not Started
 
 (study\_minutes = 0, study\_target = 60):
 
@@ -624,23 +624,77 @@ Outputs "Student has not started or completed any minutes.".
 
 
 
-Test 2 — In Progress 
+Test 2 — In Progress
 
 (study\_minutes = 30, study\_target = 60):
 
-Skips study\_minutes == 0 and study\_minutes >= target, reaching the else: branch 
+Skips study\_minutes == 0 and study\_minutes >= target, reaching the else: branch
 
 Outputting "Student has not met their target but is in progress.".
 
 
 
-Test 3 — Completed 
+Test 3 — Completed
 
 (study\_minutes = 75, study\_target = 60):
 
-Tests the exact target boundary on elif study\_minutes >= target:  
+Tests the exact target boundary on elif study\_minutes >= target:
 
 Outputs "Student has met or exceeded their target, congratulations!".
 
 
+
+**Day 20**
+
+**Tuples and Ordered Data**
+
+
+
+**Knowledge Check Answers**
+
+What does 'immutable' mean?
+
+It means that once an object is created in memory, its contents cannot be changed, added to, or removed.
+
+
+
+Would a learner's changing checklist fit a tuple or a list?
+
+A list, because tasks are regularly added, edited, and checked off.
+
+
+
+
+
+\# Example 1: Tuple for a fixed subject-and-code pair (immutable)
+
+course = ("Python Foundations", "PY101")
+
+
+
+\# Example 2: List for changing learning goals (mutable)
+
+learning\_goals = \["Master variables", "Write clean loops"]
+
+learning\_goals.append("Build reusable functions")
+
+learning\_goals.remove("Master variables")
+
+
+
+print("Course Record (Tuple):", course)
+
+print("Current Goals (List):", learning\_goals)
+
+
+
+Why course is a Tuple: A course title and its official code ("Python Foundations", "PY101") form a fixed, paired record that should stay constant throughout the program. Using a tuple protects it from accidental modification (attempting course\[0] = "Java" raises a TypeError).
+
+
+
+Why learning\_goals is a List: A learner's goals evolve over time—new goals are added with .append() and completed ones are removed.
+
+
+
+Key Difference: Tuples are immutable (cannot be altered after creation) and represent fixed structures, whereas lists are mutable (items can be added, updated, or removed in place) and represent dynamic collections.
 
