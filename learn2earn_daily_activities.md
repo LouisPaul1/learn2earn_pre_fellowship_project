@@ -698,3 +698,756 @@ Why learning\_goals is a List: A learner's goals evolve over time—new goals ar
 
 Key Difference: Tuples are immutable (cannot be altered after creation) and represent fixed structures, whereas lists are mutable (items can be added, updated, or removed in place) and represent dynamic collections.
 
+
+
+**Day 21**
+
+**Dictionaries and Lookups**
+
+
+
+**Knowledge Check**
+
+When would .get be helpful?
+
+Use .get(key, default) whenever a key might not exist in a dictionary and we want a safe fallback value instead of a KeyError crash. It is especially useful for optional profile fields, missing record attributes, or uninitialized counters (like goal or study\_target).
+
+
+
+Why might learner IDs be safer than names for identifying records?
+
+Names are not unique, different learners can share the same name and people can also update or spell their names differently. A unique learner ID (such as "L01") reliably points to one specific record without collisions or ambiguity.
+
+
+
+**Handling missing key without crashing**
+
+
+
+def lookup\_learner\_goal(learner: dict) -> str:
+
+&#x20;   """Safely retrieve a learner's name and study goal without raising KeyError."""
+
+&#x20;   learner\_id = learner.get("id", "UNKNOWN")
+
+&#x20;   name = learner.get("name", "Unnamed Learner")
+
+&#x20;   goal = learner.get("goal", 0)
+
+&#x20;   return f"\[{learner\_id}] {name} -> Goal: {goal} mins"
+
+
+
+
+
+\# Normal case: all expected keys are present
+
+valid\_learner = {"id": "L01", "name": "Ada", "minutes": 45, "goal": 60}
+
+
+
+\# Missing-key case: 'goal' is omitted
+
+missing\_goal\_learner = {"id": "L03", "name": "Zainab", "minutes": 25}
+
+
+
+print(lookup\_learner\_goal(valid\_learner))
+
+print(lookup\_learner\_goal(missing\_goal\_learner))
+
+Design decision: Using .get("goal", 0) instead of learner\["goal"] prevents KeyError when a record omits an optional field, making the default (0 minutes) explicit and predictable.
+
+
+
+**Day22**
+
+**Sets and Duplicates**
+
+
+
+**Knowledge Check**
+
+What information is lost when converting a list to a set?
+
+
+
+Duplicates / frequency counts: Any repeated elements are collapsed into a single entry, so you can no longer tell how many times an item appeared.
+
+
+
+Sequence / positional order: Sets are unordered collections, so you lose the original order of items and cannot access elements by index (e.g., unique\_topics\[0] will raise a TypeError).
+
+
+
+What problem is a set well suited to?
+
+
+
+Deduplication: Quickly stripping repeated values out of a collection to get distinct items (e.g., unique topics, unique learner IDs, or unique tags).
+
+
+
+Fast membership testing: Checking whether an item exists in a collection (item in my\_set) very efficiently, even when the dataset grows large.
+
+
+
+**Day 23**
+
+**Functions with Parameters**
+
+
+
+**Knowledge Check**
+
+What is the difference between return and print?
+
+
+
+return exits the function and hands a value back to the caller so other variables, conditions, or functions can use that data. It does not display anything on screen by itself.
+
+
+
+print displays text or values to the console/output for humans to see, but returns None to the caller—meaning you generally cannot reuse a print call's output as computed data elsewhere in your program.
+
+
+
+What parameters would a target-checking function need?
+
+
+
+It needs two parameters: the achieved amount (e.g., total minutes or score) and the goal threshold to compare against (e.g., target minutes or target score).
+
+
+
+Functions \& outputs:
+
+
+
+calculate\_total(\[25, 35, 15]) returns 75; reached\_target(75, 60) returns True.
+
+
+
+calculate\_total(\[]) returns 0; reached\_target(0, 45) returns False.
+
+
+
+Design decision: Keeping calculate\_total and reached\_target focused on returning values rather than printing inside the functions lets you test each rule independently and reuse the returned total or boolean in reports or summaries later.
+
+
+
+**Day 24**
+
+**Checkpoint: Learner Progress Summary**
+
+
+
+**Knowledge Check**
+
+How is a dictionary different from the list inside it?
+
+
+
+A dictionary represents a structured record using named key-value pairs (such as "name" mapped to "Ada" and "sessions" mapped to \[20, 30]), so fields are looked up by meaning rather than position.
+
+
+
+The list inside it ("sessions") is an ordered sequence of individual session durations (such as \[20, 30]) that you iterate through to sum up minutes.
+
+
+
+How would you test a learner with no sessions?
+
+
+
+Pass a learner record whose "sessions" list is empty (\[])—or where "sessions" is missing—into total\_minutes(...) and build\_progress\_report(...), and verify that the function returns 0 and prints 0 minutes rather than guessing a number or raising an error.
+
+
+
+**Day 25**
+
+**Reading Tracebacks**
+
+**Knowledge Check**
+
+What information does the last line of a traceback provide?
+
+It states the exception type (for example, ValueError, IndexError, or TypeError) and an explanatory message describing what went wrong at the failure point.
+
+
+
+How can you make a failing example shorter?
+
+Strip away unrelated loops, extra variables, file reads, or full program setup until only the minimal lines needed to reproduce the exact same error remain.
+
+
+
+Practice: Triggering \& Fixing ValueError, IndexError, and TypeError
+
+Using short learner session snippets 
+
+**A. ValueError**
+
+Failing snippet:
+
+
+
+Example
+
+learner\_minutes = int("twenty-five")
+
+Cause: "twenty-five" is a non-numeric word rather than digit characters (like "25"), so int() cannot parse it as a base-10 integer.
+
+
+
+Correction:
+
+
+
+learner\_minutes = int("25")
+
+
+
+**B. IndexError**
+
+Failing snippet:
+
+
+
+Example:
+
+learner\_sessions = \[20, 30]
+
+third\_session = learner\_sessions\[2]
+
+Cause: learner\_sessions has two items (valid indices 0 and 1), so index 2 is outside the valid range.
+
+
+
+Correction:
+
+learner\_sessions = \[20, 30]
+
+if len(learner\_sessions) > 2:
+
+&#x20;   third\_session = learner\_sessions\[2]
+
+else:
+
+&#x20;   third\_session = 0
+
+
+
+**C. TypeError**
+
+Failing snippet:
+
+
+
+Example:
+
+learner\_minutes = "30"
+
+bonus\_minutes = 15
+
+total\_minutes = learner\_minutes + bonus\_minutes
+
+Cause: learner\_minutes is a str ("30") while bonus\_minutes is an int (15), and Python's + operator cannot add a string and an integer directly.
+
+
+
+Correction:
+
+
+
+learner\_minutes = int("30")
+
+bonus\_minutes = 15
+
+total\_minutes = learner\_minutes + bonus\_minutes
+
+
+
+**Day 26**
+
+**Handling Invalid Input**
+
+
+
+**Knowledge Check**
+
+Why should you handle ValueError specifically?
+
+ValueError specifically signals that int(...) received a value of the right general type (str) with invalid content (like "abc"), which is an expected input-parsing mistake we can ask the user to retry. Catching a bare except: or broad Exception can hide unrelated bugs (such as a NameError or TypeError in our own code) or swallow interruption signals like KeyboardInterrupt.
+
+
+
+Should a negative integer be accepted as a study duration?
+
+No. A study duration represents elapsed time or session length, which cannot be negative, accepting a negative number would corrupt session totals and goal comparisons. A duration of 0 (for a skipped or zero-minute check-in) can be valid if non-negative is defined as minutes >= 0, while anything less than 0 should be rejected and re-prompted.
+
+
+
+**Day 27**
+
+**Designing Small Functions:**
+
+
+
+
+
+def read\_passengers():
+
+&#x20;   """Read a positive number of passengers."""
+
+&#x20;   while True:
+
+&#x20;       try:
+
+&#x20;           count = int(input("Enter the number of passengers: "))
+
+&#x20;           if count > 0:
+
+&#x20;               return count
+
+&#x20;           print("Passenger count must be positive")
+
+&#x20;       except ValueError:
+
+&#x20;           print("Please enter a whole number")
+
+
+
+
+
+def calculate\_total(fare, count):
+
+&#x20;   """Calculate the total fare."""
+
+&#x20;   return fare \* count
+
+
+
+
+
+def show\_receipt(total):
+
+&#x20;   """Display the total fare."""
+
+&#x20;   print(f"Total cost: ${total}")
+
+
+
+
+
+fixed\_fare = 250
+
+passenger\_count = read\_passengers()
+
+total = calculate\_total(fixed\_fare, passenger\_count)
+
+show\_receipt(total)
+
+
+
+**scenario\_two**
+
+
+
+def read\_session\_minutes(prompt: str = "Session minutes: ") -> int:
+
+&#x20;   """Input: collect and validate non-negative session minutes from the user."""
+
+&#x20;   while True:
+
+&#x20;       raw\_value = input(prompt).strip()
+
+&#x20;       try:
+
+&#x20;           minutes = int(raw\_value)
+
+&#x20;       except ValueError:
+
+&#x20;           print("Enter whole minutes (for example, 25).")
+
+&#x20;           continue
+
+
+
+&#x20;       if minutes < 0:
+
+&#x20;           print("Minutes cannot be negative. Enter 0 or more.")
+
+&#x20;           continue
+
+
+
+&#x20;       return minutes
+
+
+
+
+
+def calculate\_total\_minutes(session\_minutes: list\[int]) -> int:
+
+&#x20;   """Calculation: sum session minutes without touching input() or print()."""
+
+&#x20;   total = 0
+
+&#x20;   for minutes in session\_minutes:
+
+&#x20;       total += minutes
+
+&#x20;   return total
+
+
+
+
+
+def show\_progress\_report(learner\_name: str, session\_minutes: list\[int], total: int) -> None:
+
+&#x20;   """Reporting: format and display the summary for the user."""
+
+&#x20;   print(f"Learner: {learner\_name}")
+
+&#x20;   print(f"Sessions: {session\_minutes}")
+
+&#x20;   print(f"Total study time: {total} minutes")
+
+
+
+
+
+def main() -> None:
+
+&#x20;   learner\_name = "Ada"
+
+&#x20;   sessions = \[
+
+&#x20;       read\_session\_minutes("Session 1 minutes: "),
+
+&#x20;       read\_session\_minutes("Session 2 minutes: "),
+
+&#x20;   ]
+
+&#x20;   total = calculate\_total\_minutes(sessions)
+
+&#x20;   show\_progress\_report(learner\_name, sessions, total)
+
+
+
+
+
+if \_\_name\_\_ == "\_\_main\_\_":
+
+&#x20;   main()
+
+
+
+**Knowledge Check**
+
+Which function needs user input?
+
+read\_session\_minutes() needs user input because its single job is reading and validating raw keyboard input via input(). Neither calculate\_total\_minutes() nor show\_progress\_report() calls input().
+
+
+
+Which function can be tested without input or printing?
+
+calculate\_total\_minutes(session\_minutes) can be tested directly by passing a list (such as calculate\_total\_minutes(\[25, 35]) expecting 60, or calculate\_total\_minutes(\[]) expecting 0) and asserting the return value, no terminal prompts or print() statements required.
+
+
+
+**Day 28**
+
+**Tracing Program State:**
+
+
+
+**Step | Value | Action          | Total**
+
+**-----|-------|-----------------|------**
+
+&#x20; **0  |   -   |      start      |   0**  
+
+&#x20; **1  |  10   |      added      |  10**  
+
+&#x20; **2  |  15   |      added      |  25**  
+
+&#x20; **3  |  -4   | ignored negative |  25**  
+
+&#x20; **4  |  20   |      added      |  45**
+
+
+
+**Knowledge check**
+
+Why did total stay 25 during one iteration?
+
+In Step 3 (value = -4), the condition if value < 0: evaluates to True, so the code enters the if branch and sets action = "ignored negative" instead of executing else: total += value. Because no value is added to total on that iteration, total remains 25 (the value accumulated after Step 2) before Step 4 adds 20 to bring total to 45.
+
+
+
+How would the total change if negatives were accidentally included?
+
+If negative numbers were added instead of ignored (for example, changing if value < 0: so that total += value still runs on -4), then in Step 3 total would update from 25 to 21 (25 + (-4)), and in Step 4 it would finish at 41 (21 + 20) instead of 45—reducing the final total by 4 because -4 was added into the accumulator.
+
+
+
+**Day 29**
+
+**Readable Code and Documentation:**
+
+
+
+**BEFORE:**
+
+
+
+**m1 = \[20, 30]**
+
+**t = 0**
+
+**for x in m1:**
+
+&#x20;   **t += x**
+
+**print("Ada:", t)**
+
+
+
+**m2 = \[15, 25, 10]**
+
+**t = 0**
+
+**for x in m2:**
+
+&#x20;   **t += x**
+
+**print("Chidi:", t)**
+
+
+
+**AFTER:**
+
+
+
+**"""Summarize study session minutes for learners without repeating total logic."""**
+
+
+
+
+
+**def sum\_study\_minutes(session\_minutes: list\[int]) -> int:**
+
+&#x20;   **"""Return total study minutes from a list of session durations."""**
+
+&#x20;   **total\_minutes = 0**
+
+&#x20;   **for minutes in session\_minutes:**
+
+&#x20;       **total\_minutes += minutes**
+
+&#x20;   **return total\_minutes**
+
+
+
+
+
+**def main() -> None:**
+
+&#x20;   **learner\_sessions = \[**
+
+&#x20;       **("Ada", \[20, 30]),**
+
+&#x20;       **("Chidi", \[15, 25, 10]),**
+
+&#x20;   **]**
+
+
+
+&#x20;   **# Reuse one total calculation so scoring rules stay in a single place.**
+
+&#x20;   **for learner\_name, session\_minutes in learner\_sessions:**
+
+&#x20;       **total\_minutes = sum\_study\_minutes(session\_minutes)**
+
+&#x20;       **print(f"{learner\_name}: {total\_minutes}")**
+
+
+
+
+
+**if \_\_name\_\_ == "\_\_main\_\_":**
+
+&#x20;   **main()**
+
+
+
+**Knowledge Check:**
+
+How can a refactor introduce a new bug?
+
+A refactor can introduce a new bug when structural edits accidentally alter behavior or edge cases—for example, changing a comparison operator, dropping a filter condition (such as ignoring negative numbers), reusing or resetting the wrong variable, or changing how an empty list or missing value is handled.
+
+
+
+Which test proves that behaviour did not change?
+
+Running both the original and updated versions on the exact same inputs—including normal cases (like \[20, 30] and \[15, 25, 10]) and edge/boundary cases (like \[] or a single session)—and verifying that they produce the exact same outputs (Ada: 50 and Chidi: 50, or 0 for empty input).
+
+
+
+**Day 30**
+
+**Checkpoint: Debugging Review**
+
+
+
+**Knowledge Check** 
+
+Question 1: How can a refactor introduce a new bug?
+
+A refactor can introduce a new bug when changes to the code structure accidentally alter its original logic or behaviour.
+
+For example, changing a calculation, modifying a loop condition, using an incorrect variable, or removing a necessary validation check could cause the program to produce unexpected results.
+
+Therefore, refactoring should be followed by testing to confirm that the original functionality remains intact.
+
+
+
+Question 2: Which test proves that behaviour did not change?
+
+A regression test that runs the original and refactored implementations with the same input and compares their results helps verify that behaviour has not changed.
+
+
+
+For example:
+
+assert original\_total(\[20, 30, 15]) == calculate\_total(\[20, 30, 15])
+
+Both functions should return 65
+
+This confirms equivalent results for that test input. Additional tests using different inputs provide stronger evidence that the refactoring preserved the original behaviour.
+
+
+
+Before-and-After Comparison
+
+
+
+|Description|Before Refactoring|After Refactoring|
+|-|-|-|
+|Variable name|total|total\_minutes|
+|Calculation|Manual loop|Built-in sum()|
+|Code readability|More steps required|Shorter and clearer|
+|Reusability|Calculation logic repeated|Reusable function|
+|Input \[20, 30, 15]|65|65|
+|Behaviour|Original calculation|Same result confirmed|
+
+
+
+
+
+**Day 31**
+
+**Expected Results and Test Cases:**
+
+
+
+Knowledge Check
+
+&#x20;What is the difference between an expected and actual result?
+
+
+
+The expected result is the outcome we predict or define before running a test, based on the function's requirements.
+
+
+
+The actual result is the value the program produces when the test is executed.
+
+
+
+Comparing both helps us determine whether the program behaves as intended.
+
+
+
+&#x20;Why is an empty list a useful test?
+
+
+
+An empty list is useful because it tests how a function behaves when it receives no data.
+
+
+
+It helps identify hidden assumptions, such as whether the function requires at least one value to calculate a result.
+
+
+
+For our calculate\_total() function, an empty list should return 0.
+
+
+
+|TEST|INPUT|EXPECTED|ACTUAL|STATUS|
+|-|-|-|-|-|
+|CASE:1|\[120,240]|360|360|PASS|
+|CASE:2|\[]|0|0|PASS|
+|CASE:3|\[-300,105]|105|105|PASS|
+|CASE:4|\[0,55]|55|55|PASS|
+|CASE:5|\[-50,-28]|0|0|PASS|
+
+&#x09;
+
+
+
+**Day 32**
+
+**First Automated Tests:**
+
+**Knowledge Check**
+
+Why should a test check a specific expected value?
+
+Checking a specific expected value (such as 50 rather than just "not None" or "truthy") verifies that the function computes the exact right rule on that input and prevents a buggy formula from slipping through as a false pass.
+
+
+
+What does the failure message tell you?
+
+A pytest failure message tells you which test function failed, which assert line triggered the failure, the actual value returned by the code versus the expected value in the assertion (for example 50 vs 99), and the context of the inputs used.
+
+
+
+A test file and the command used to run it.
+
+COMMAND: pytest -m pytest -v
+
+
+
+TEST OUTPUT:
+
+PS C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects> python -m pytest -v
+
+================================================================ test session starts ================================================================
+
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- C:\\Program Files\\Python315\\python.exe
+
+cachedir: .pytest\_cache
+
+rootdir: C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects
+
+collected 2 items                                                                                                                                    
+
+
+
+test\_day32\_first\_automated\_test.py::test\_add\_minutes\_positive\_values PASSED                     \[ 50%]
+
+
+
+test\_day32\_first\_automated\_test.py::test\_add\_minutes\_with\_zero PASSED                           \[100%]
+
+
+
+================================================================= 2 passed in 0.60s =================================================================
+
