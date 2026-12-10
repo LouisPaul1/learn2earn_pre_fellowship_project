@@ -884,7 +884,7 @@ Strip away unrelated loops, extra variables, file reads, or full program setup u
 
 Practice: Triggering \& Fixing ValueError, IndexError, and TypeError
 
-Using short learner session snippets 
+Using short learner session snippets
 
 **A. ValueError**
 
@@ -1168,13 +1168,13 @@ calculate\_total\_minutes(session\_minutes) can be tested directly by passing a 
 
 **-----|-------|-----------------|------**
 
-&#x20; **0  |   -   |      start      |   0**  
+&#x20; **0  |   -   |      start      |   0**
 
-&#x20; **1  |  10   |      added      |  10**  
+&#x20; **1  |  10   |      added      |  10**
 
-&#x20; **2  |  15   |      added      |  25**  
+&#x20; **2  |  15   |      added      |  25**
 
-&#x20; **3  |  -4   | ignored negative |  25**  
+&#x20; **3  |  -4   | ignored negative |  25**
 
 &#x20; **4  |  20   |      added      |  45**
 
@@ -1304,7 +1304,7 @@ Running both the original and updated versions on the exact same inputs—includ
 
 
 
-**Knowledge Check** 
+**Knowledge Check**
 
 Question 1: How can a refactor introduce a new bug?
 
@@ -1437,7 +1437,7 @@ cachedir: .pytest\_cache
 
 rootdir: C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects
 
-collected 2 items                                                                                                                                    
+collected 2 items
 
 
 
@@ -1450,4 +1450,761 @@ test\_day32\_first\_automated\_test.py::test\_add\_minutes\_with\_zero PASSED   
 
 
 ================================================================= 2 passed in 0.60s =================================================================
+
+
+
+**Day 33**
+
+**Boundary and Invalid Cases:**
+
+**Boundary cases include zero, empty collections and exactly-on-target values. Invalid cases deliberately break assumptions.**
+
+**Knowledge Check**
+
+What is the boundary value for a target of 60?
+
+
+
+60 is the exact boundary value, that is the edge of the "target achieved" rule, typically tested right alongside its immediate neighbors (59 and 61) to confirm our comparison logic (such as greater than or equal to 60 vs. greater than 60) behaves as intended.
+
+
+
+What is one invalid input that should be rejected?
+
+
+
+Any input that violates the program's assumptions or rules, for example, negative minutes (-35), an empty learner name (such as "" or whitespace only), or a duplicate learner ID.
+
+
+
+Before we write tests for the three practice cases on the page, we would first define what valid behaviour means for each one:
+
+
+
+Target of 0: Decide whether a 0-minute goal is disallowed (rejected as invalid) or immediately counted as achieved when progress is 0 or more.
+
+
+
+Empty learner name: Reject with a validation error or clear message, a learner record requires a non empty name.
+
+
+
+Duplicate learner ID: Reject the duplicate entry (or prevent overwriting an existing learner) so each learner ID stays unique.
+
+
+
+test\_out:
+
+
+
+PS C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects> python -m pytest -v
+
+=========================================================================== test session starts ============================================================================
+
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- C:\\Program Files\\Python315\\python.exe
+
+cachedir: .pytest\_cache
+
+rootdir: C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects
+
+collected 5 items                                                                                                                                                           
+
+
+
+test\_day32\_first\_automated\_test.py::test\_add\_minutes\_positive\_values PASSED                                                                                           \[ 20%]
+
+test\_day32\_first\_automated\_test.py::test\_add\_minutes\_with\_zero PASSED                                                                                                 \[ 40%]
+
+test\_day33\_boundary\_and\_invalid\_cases.py::test\_target\_achieved PASSED                                                                                                 \[ 60%]
+
+test\_day33\_boundary\_and\_invalid\_cases.py::test\_validate\_name PASSED                                                                                                   \[ 80%]
+
+test\_day33\_boundary\_and\_invalid\_cases.py::test\_check\_duplicate\_id PASSED                                                                                              \[100%]
+
+
+
+============================================================================ 5 passed in 0.61s =============================================================================
+
+PS C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects> 
+
+
+
+**Day 34**
+
+**Regression Testing:**
+
+**A regression test prevents a previously fixed bug from returning.**
+
+**When a bug is fixed, a regression test preserves the example that originally failed. Every future change should keep that test passing. This practice is more reliable than simply remembering to 'be careful' next time.**
+
+Knowledge Check
+
+1\. Why test a normal case after fixing a failure?
+
+
+
+To make sure the fix corrects the bug without breaking inputs that were previously working correctly. For example, after rejecting spaces-only names, we must confirm that "Ada" is still accepted.
+
+
+
+2\. What would regression mean in this example?
+
+
+
+Regression means a previously fixed bug returns. For example, a spaces-only learner name (" ") becomes accepted again, or negative study minutes stop raising ValueError.
+
+
+
+my regression test and evidence that the suite passes.
+
+
+
+PS C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects> python -m pytest -v                                                                                                   
+
+=========================================================================== test session starts ============================================================================
+
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- C:\\Program Files\\Python315\\python.exe
+
+cachedir: .pytest\_cache
+
+rootdir: C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects
+
+collected 5 items                                                                                                                                                           
+
+
+
+test\_day32\_first\_automated\_test.py::test\_add\_minutes\_positive\_values PASSED                                                                                           \[ 20%]
+
+test\_day32\_first\_automated\_test.py::test\_add\_minutes\_with\_zero PASSED                                                                                                 \[ 40%]
+
+test\_day33\_boundary\_and\_invalid\_cases.py::test\_target\_achieved FAILED                                                                                                 \[ 60%]
+
+test\_day33\_boundary\_and\_invalid\_cases.py::test\_validate\_name PASSED                                                                                                   \[ 80%]
+
+test\_day33\_boundary\_and\_invalid\_cases.py::test\_check\_duplicate\_id PASSED                                                                                              \[100%]
+
+
+
+================================================================================= FAILURES =================================================================================
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ test\_target\_achieved \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+&#x20; def test\_target\_achieved():
+
+&#x20;       assert target\_achieved(60, 60) == True
+
+&#x20;       assert target\_achieved(59, 60) == False
+
+&#x20;       assert target\_achieved(61, 60) == True
+
+>       assert target\_achieved(-1, 60) == False
+
+&#x20;              ^^^^^^^^^^^^^^^^^^^^^^^
+
+fixed:
+
+PS C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects> python -m pytest -v                                                                                                   
+
+=========================================================================== test session starts ============================================================================
+
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- C:\\Program Files\\Python315\\python.exe
+
+cachedir: .pytest\_cache
+
+rootdir: C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects
+
+collected 6 items                                                                                                                                                           
+
+
+
+test\_day32\_first\_automated\_test.py::test\_add\_minutes\_positive\_values PASSED                                                                                           \[ 16%]
+
+test\_day32\_first\_automated\_test.py::test\_add\_minutes\_with\_zero PASSED                                                                                                 \[ 33%]
+
+test\_day33\_boundary\_and\_invalid\_cases.py::test\_target\_achieved PASSED                                                                                                 \[ 50%]
+
+test\_day33\_boundary\_and\_invalid\_cases.py::test\_negative\_minutes\_regression PASSED                                                                                     \[ 66%]
+
+test\_day33\_boundary\_and\_invalid\_cases.py::test\_validate\_name PASSED                                                                                                   \[ 83%]
+
+test\_day33\_boundary\_and\_invalid\_cases.py::test\_check\_duplicate\_id PASSED                                                                                              \[100%]
+
+
+
+============================================================================ 6 passed in 0.08s =============================================================================
+
+PS C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects> 
+
+
+
+**Day 35**
+
+**Practice Without Copying:**
+
+Problem-solving ability grows when you attempt a problem before asking for help.
+
+
+
+**knowledge check:**
+
+1\. What did you try before asking for help?
+
+&#x20;  I tried normalising the study topics to lowercase and using a dictionary to count how many times each topic appeared. I also used enumerate() to track each item and print the running count.
+
+2\. Which part of the solution is your own reasoning?
+
+&#x20;  My own reasoning was to convert all topics to lowercase so that “Python” and “python” would be counted as the same topic. I used a dictionary and get() to increase the count for each topic. I also used enumerate() to display the item number and current count.
+
+
+
+My solution:
+
+study\_topics = \['AI engineering', 'python', 'Python', 'AI engineering', 'python', 'Python', 'AI engineering', 'python', 'Python']
+
+
+
+normalised\_topics = \[topic.lower() for topic in study\_topics]
+
+
+
+topic\_counts = {}
+
+
+
+for itemised, topic in enumerate(normalised\_topics):
+
+&#x20;   topic\_counts\[topic] = topic\_counts.get(topic, 0) + 1
+
+&#x20;   print(f"Item {itemised + 1}: '{topic}' has been counted. Current counts: {topic\_counts}")
+
+
+
+Test case:
+
+\- Input: The list of nine study topics.
+
+\- Expected result: {'ai engineering': 3, 'python': 6}
+
+\- Result: The code counts each topic correctly, ignoring differences in letter case.
+
+My approach was to normalise the topics first, then count each occurrence using a dictionary. This helped me understand how dictionaries can store topics as keys and their frequencies as values.
+
+
+
+why dictionary instead of set: "A set is a collection of unique elements, which means it cannot store duplicate values. If I use a set to count occurrences, it will only keep one instance of each topic, losing the information about how many times each topic appears. A dictionary, on the other hand, gives me the ability to map each unique topic to its count, enabling me to retain the frequency of each topic in the list".
+
+
+
+**Day 36**
+
+**Checkpoint: Independent Coding Challenge**
+
+**Knowledge check:**
+
+1\. What rules must be written before coding?
+
+I decided that zero and positive study minutes are valid, while negative values should be ignored. The function should calculate total minutes, count valid sessions, and identify the longest session. For an empty list, all three results should be zero.
+
+
+
+2\. How would you prove your solution handles an empty list?
+
+I would test the function with an empty list \[] and confirm that it returns total minutes as 0, valid sessions as 0, and longest session as 0.
+
+Before writing my code, I defined a valid session as a non negative number (0 or greater, excluding booleans), while invalid entries like negative numbers or non-numbers are skipped. For \[20, 0, 35], total minutes is 55, valid sessions is 3, and the longest session is 35. When the list is empty or has no valid entries, total minutes and valid sessions are 0, and the longest session is None so it isn't confused with a real zero minute session. I tested normal inputs, a zero-minute session, negative/invalid entries, and an empty list to verify each edge case.
+
+
+
+**Day 37**
+
+**Understanding AI and Generative AI**
+
+**Practise: Comparing Rule-Based Software, Machine Learning and Generative AI**
+
+1\. Rule-Based Software
+
+Rule-based software follows fixed instructions written by a programmer. For example, a study tracker marks a session as completed when a learner reaches 60 study minutes. It does not learn from data; it simply follows the programmed rule.
+
+
+
+2\. Machine Learning (ML)
+
+Machine learning uses data to identify patterns and make predictions or decisions. For example, a system can analyse a learner's previous study records to predict whether they are likely to meet their weekly study target.
+
+
+
+3\. Generative AI
+
+Generative AI produces new content such as text, images, or code in response to prompts. For example, ChatGPT can generate a personalised Python explanation or create a coding example based on a learner's request.
+
+
+
+**Knowledge Check:**
+
+1\. Which example follows fixed rules?
+
+The rule-based study tracker follows fixed rules because the programmer explicitly instructs it to mark a session as completed when study minutes reach 60.
+
+
+
+2\. Why should the generated explanation still be checked?
+
+The generated explanation should still be checked because AI can produce inaccurate information, misleading statements, or errors even when its response sounds convincing. Verifying the information helps ensure that it is accurate and reliable.
+
+
+
+I learned that rule-based software follows fixed instructions, machine learning learns patterns from data, and generative AI creates new content in response to prompts. I used a study tracker, a study performance prediction system, and ChatGPT as examples to explain the differences. I also understand that AI-generated answers should be verified because they may contain inaccurate information.
+
+
+
+**Day 38: Anatomy of a Good Prompt**
+
+**Practise: Rewriting Three Vague Questions into Specific Tutor Prompts**
+
+
+
+1\. Vague question: Explain Python functions.
+
+
+
+Improved prompt:
+
+
+
+I am a Python beginner who understands variables and basic conditional statements but struggles with functions. Teach me what a function is using a simple everyday example. Explain the concept step by step, show a small Python example, and explain each line in beginner-friendly language. Give me one practice exercise without providing the solution immediately.
+
+
+
+2\. Vague question: Teach me Python loops.
+
+
+
+Improved prompt:
+
+
+
+I am a Python beginner learning lists and loops. Explain how a for loop works using a list of study session minutes as an example. Start with the concept before showing code. Keep the example simple, explain each line, and give me two practice questions to test my understanding.
+
+
+
+3\. Vague question: Help me fix my Python code.
+
+
+
+Improved prompt:
+
+
+
+I am a beginner learning Python in VS Code. I will provide my code and the error message. Help me identify the error, explain why it happens, and guide me toward correcting it. Keep my original coding approach where possible. Do not rewrite the entire program or give me an advanced solution unless necessary. Explain the correction step by step.
+
+**Knowledge Check:**
+
+1\. Which parts of the second prompt describe background knowledge and desired format?
+
+The background knowledge is that I am a Python beginner learning lists and loops. The desired format is to explain the concept first, use a simple study session example, explain each line, and provide two practice questions.
+
+
+
+2\. What is one useful constraint?
+
+One useful constraint is to ask the AI not to provide the complete solution immediately, so I can attempt the exercise independently and strengthen my understanding.
+
+
+
+I rewrote three vague questions into clear and specific prompts for a Python beginner. Each prompt provides background knowledge, identifies the learning goal, requests a manageable example, and specifies how the explanation should be delivered. I also included constraints such as avoiding advanced solutions and allowing me to practise independently before seeing the solution.
+
+
+
+**Day 39** 
+
+**AI as a Socratic Tutor:**
+
+
+
+Practise: Learning Python For Loops Through Questions
+
+Hint 1: If you have a list of study minutes \[20, 30, 40], how can you access each number one after another?
+
+My Answer: I can use a for loop to go through the list and pick each number one at a time.
+
+
+
+Hint 2: If I want to add all the study minutes together, what should I do before starting the loop?
+
+My Answer: I should create a variable called total\_minutes and set it to zero so I can keep adding the numbers to it.
+
+
+
+Hint 3: How can I add each number to the total as the loop runs?
+
+My Answer: I can use total\_minutes = total\_minutes + minutes to add each number to the previous total until the loop finishes.
+
+
+
+My Independent Python Solution:
+
+study\_minutes = {
+
+&#x20;   'first\_session': 20,
+
+&#x20;   'second\_session': 30,
+
+&#x20;   'third\_session': 40
+
+}
+
+
+
+total\_minutes = 0
+
+
+
+for identifier, minutes in study\_minutes.items():
+
+\#for identifier, minutes in enumerate(study\_minutes.values()):
+
+&#x20;   total\_minutes = total\_minutes + minutes
+
+&#x20;   print(f'{identifier}:--> {minutes} minutes')
+
+
+
+print(f'Total study minutes: {total\_minutes}')
+
+Expected output:
+
+
+
+first\_session:--> 20 minutes
+
+second\_session:--> 30 minutes
+
+third\_session:--> 40 minutes
+
+Total study minutes: 90
+
+
+
+
+
+Knowledge Check
+
+1\. How can a hint be helpful without solving the task for you?
+
+A hint helps me understand what to do next without giving me the full answer. It encourages me to think for myself, understand the problem, and try to find the solution independently.
+
+
+
+2\. What would you do if the AI immediately gives full code?
+
+I would ask the AI to guide me step by step using simple questions and hints instead of giving me the full code immediately. This would help me understand the logic and improve my coding skills.
+
+
+
+I used AI as a tutor to learn how for loops work through questions and hints rather than receiving the solution immediately. I learned how to access items in a list, initialise a variable, and add values to a running total. I then wrote a simple Python program to calculate the total study minutes and got an expected result of 90.
+
+
+
+**Day 40: AI for Debugging**
+
+**Practise: Identifying and Fixing a Python Bug:**
+
+1\. My original code (Before fixing)
+
+def count\_positive\_durations(durations):
+
+&#x20;   count = 0
+
+
+
+&#x20;   for minutes in durations:
+
+&#x20;       if minutes:
+
+&#x20;           count += 1
+
+
+
+&#x20;   return count
+
+
+
+
+
+study\_minutes = \[0, 10, 20,50,101,30, 0, 60, 70, 0, 90, 100]
+
+
+
+print(count\_positive\_durations(study\_minutes))
+
+
+
+'''
+
+What I asked AI
+
+
+
+My Python code should count zero as a valid study duration, but it only counts positive values. I used if minutes: to check the values. Please identify the possible cause of the error and give me a hint to correct it without rewriting my entire code.
+
+
+
+My corrected code (After fixing)
+
+'''
+
+def count\_positive\_durations(durations):
+
+&#x20;   count = 0
+
+
+
+&#x20;   for minutes in durations:
+
+&#x20;       if minutes >= 0:  # Changed the condition to include zero
+
+&#x20;           count += 1
+
+
+
+&#x20;   return count
+
+
+
+study\_minutes = \[0, 10, 20, 50, 101, 30, 0, 60, 70, 0, 90, 100]
+
+print(count\_positive\_durations(study\_minutes))
+
+
+
+Knowledge Check
+
+1\. What input reproduces the problem?
+
+The input \[0, 10, 20, 50, 101, 30, 0, 60, 70, 0, 90, 100] reproduces the problem because the original code skips zero and counts the rest as a valid session.
+
+
+
+2\. Why is a small snippet easier to debug than an entire project?
+
+A small code snippet makes it easier to focus on the specific problem, understand the expected and actual results, and identify the possible cause without being distracted by unrelated parts of the program.
+
+I presented a small Python function that was expected to count zero as a valid study duration but returned an incorrect count. I identified that if minutes: skips zero because zero is treated as false in Python. I corrected the condition to if minutes >= 0: and verified that the expected result for \[0, 10] is two valid sessions.
+
+
+
+**Day 41** 
+
+**AI-Assisted Test Design:**
+
+**Knowledge Check**
+
+1\. Why is an AI-generated expected result not automatically authoritative?
+
+AI can hallucinate and make mistakes or misunderstand the requirements. I must check its suggestions against my own rules and run the tests to confirm the results.
+
+
+
+2\. Which rule should decide whether L01 and l01 are the same ID?
+
+.lower() rule. The program requirements should decide whether IDs are case sensitive. If they are case sensitive, L01 and l01 are different IDs.
+
+My predictions and the AI suggestions matched the expected results of my function. The tests showed that valid IDs are accepted, while empty and spaces only IDs are rejected. I also confirmed that the function accepts lowercase IDs and IDs containing extra spaces because it uses .lower() and .strip().
+
+|TEST|INPUT|MY PREDICTION|AI SUGGESTION|ACTUAL RESULT|
+|-|-|-|-|-|
+|Case 1|"L01"|Valid(True)|Valid(True)|Valid(True)|
+|Case 2|""|Invalid(False)|Invalid(False)|Invalid(False)|
+|Case 3|"    "|Invalid(False)|Invalid(False)|Invalid(False)|
+|Case 4|"L02"|Valid(True)|Valid(True)|Valid(True)|
+|Case 5|" L01  "|Valid(True)|Valid after removing spaces|Valid(True)|
+|Case 6 |"l01"|Valid|Valid|Valid(True)|
+
+
+
+Day 42
+
+Checkpoint: 
+
+Responsible AI Assessment
+
+
+
+1: Functions
+
+&#x20;What is the purpose of a Python function?
+
+A function is a reusable block of code that performs a specific task. It helps us organise our code and avoid repeating the same instructions.
+
+
+
+Example:
+
+**def add\_numbers(a, b):**
+
+&#x20;   **return a + b**
+
+
+
+**print(add\_numbers(5, 3))**
+
+
+
+output: 8
+
+
+
+2: **Loops**
+
+**numbers = \[10, 20, 30]**
+
+**total = 0**
+
+
+
+**for number in numbers:**
+
+&#x20;   **total = total + number**
+
+
+
+**print(total)**
+
+&#x20;What will this code print, and why?
+
+it will print 60, because the loop goes through each number in the list and adds it to total.
+
+
+
+3: Dictionaries
+
+&#x20;What does .items() allow you to access when looping through a dictionary?
+
+&#x20;.items() method allows us to access both the key and its corresponding value in a dictionary.
+
+
+
+Example:
+
+**study\_minutes = {**
+
+&#x20;   **"Python": 30,**
+
+&#x20;   **"AI": 20**
+
+**}**
+
+
+
+**for subject, minutes in study\_minutes.items():**
+
+&#x20;   **print(f"{subject}: {minutes}")**
+
+output:
+
+Python: 30
+
+AI: 20
+
+
+
+4: Debugging
+
+Question: What is the difference between these two conditions?
+
+if minutes > 0: and if minutes >= 0:
+
+
+
+(minutes > 0 accepts) only positive numbers. Zero is not accepted whereas (minutes >= 0 accepts) zero and positive numbers. Negative numbers are not accepted.
+
+Example: If minutes = 0, the first condition is False, while the second condition is True.
+
+
+
+5: Responsible AI
+
+Why should you test AI-generated Python code before using or submitting it?
+
+&#x20;AI-generated code may contain errors, incorrect logic or misunderstand the requirements. Testing helps confirm that the code produces the expected result and works according to the task instructions.
+
+
+
+**Knowledge Check**
+
+1\. What did you verify for yourself?
+
+I verified the Python examples by checking how functions, loops and dictionaries work. I also checked the calculations and expected outputs to make sure they were correct. I learned not to depend entirely on AI answers without testing or understanding them myself.
+
+
+
+2\. Which information should never be pasted into a public AI chat?
+
+Personal records, passwords, PINs, bank details, confidential workplace documents, private customer information, sensitive business information and another person's private work should never be pasted into a public AI chat without proper authorisation and protection.
+
+
+
+Knowledge Check
+
+1\. What does cd change?
+
+cd changes the current working directory in the terminal. It allows me to move from one folder to another.
+
+
+
+2\. How can you confirm you are in the folder containing your script?
+
+I can use pwd to check my current directory and ls to list its contents. If my Python script appears in the list, I can confirm that I am in the correct folder.
+
+
+
+**Day44**
+
+**GIT TRACKS:**
+
+
+
+**Knowledge Check**
+
+1\. What is the difference between staging and committing?
+
+Staging means selecting the changes I want to include in the next commit using git add. Committing means saving those staged changes as a snapshot in the Git repository using git commit.
+
+
+
+2\. Why should a commit message describe the change?
+
+A descriptive commit message helps me and other developers understand what was changed without having to inspect every file. It makes the project history easier to read, track and maintain.
+
+
+
+I initialised a Git repository in my practice folder using git init.
+
+
+
+I inspected the repository using git status to understand which files Git was tracking and which were still untracked.
+
+
+
+I staged my Python script, study.py, using git add study.py and created a commit with the descriptive message:
+
+
+
+Add initial Python study script
+
+
+
+I verified the commit using git log -1 --oneline.
+
+
+
+This exercise helped me understand the difference between staging changes and committing them. I also learned that descriptive commit messages make it easier to understand project history and track development progress.
+
+
+
+**Day 45**
+
+**Branches and Small Changes:**
+
+A branch lets you work on a change separately. Smaller commits are easier to review and undo.
 

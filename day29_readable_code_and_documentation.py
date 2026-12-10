@@ -5,6 +5,14 @@
 # Practise
 # Improve an older script by renaming unclear variables, removing duplication and adding a short description of its purpose.
 
+'''In Python, assert is a built-in keyword used to check if a condition is True.
+
+If the condition is True, Python does nothing and moves on to the next line.
+
+If the condition is False, Python stops immediately and raises an AssertionError.
+
+Think of it as a automated sanity check: "I claim this must be true right here—if it isn't, stop and alert me."'''
+
 """Manage and report a collection of study session durations in minutes."""
 
 
