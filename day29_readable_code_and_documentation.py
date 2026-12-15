@@ -89,3 +89,4 @@ if __name__ == "__main__":
     assert original_total(test_values) == calculate_total(test_values)
     assert calculate_total([]) == 0
     run_study_log()
+    

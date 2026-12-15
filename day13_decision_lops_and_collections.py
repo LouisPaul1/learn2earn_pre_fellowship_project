@@ -13,3 +13,4 @@ elif study_minutes >= study_target:
     print("Student has met or exceeded their target, congratulations!")
 else:
     print("Student has not met their target but is in progress.")
+    

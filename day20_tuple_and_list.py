@@ -13,3 +13,5 @@ print(f"Course: {course[0].title()} ({course[1]})")
 print("Learning Goals:")
 for i, goal in enumerate(goals, start=1):
     print(f"{i}. {goal}")
+
+    

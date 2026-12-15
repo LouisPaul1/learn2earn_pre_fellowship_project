@@ -1,0 +1,24 @@
+[
+    {
+        "learner_id": "L01",
+        "target": 120
+    },
+  
+    {
+        "learner_id": "l02",
+        "target": 100
+    }
+][
+    {
+        "learner_id": "L02",
+        "target": 60
+    },
+    {
+        "learner_id": "l02",
+        "target": 100
+    },
+    {
+        "learner_id": "l03",
+        "target": 120
+    }
+]

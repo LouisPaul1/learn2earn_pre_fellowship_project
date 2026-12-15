@@ -32,3 +32,4 @@ fixed_fare = 250
 passenger_count = read_passengers()
 total = calculate_total(fixed_fare, passenger_count)
 show_receipt(total)
+

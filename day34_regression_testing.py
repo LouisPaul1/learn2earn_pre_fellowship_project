@@ -1,3 +1,9 @@
+import pytest
+
+from day33_boundary_and_invalid_cases import target_achieved
+from day33_boundary_and_invalid_cases import validate_name
+from day33_boundary_and_invalid_cases import check_duplicate_id
+
 # Regression testing for the study tracking system
 '''
 Worked example
@@ -8,9 +14,6 @@ Choose one real bug you fixed, reproduce it with a test, repair it and rerun all
 
 from my day33_boundary and invalid cases module, my target_achieved() function does not reject negative study minutes. It simply returns False when the target is positive. If negative minutes are invalid input, that should be a separate validation rule.
 '''
-from day33_boundary_and_invalid_cases import target_achieved
-from day33_boundary_and_invalid_cases import validate_name
-from day33_boundary_and_invalid_cases import check_duplicate_id
 
 '''def test_negative_minutes_regression():
     # Negative study minutes should be rejected
@@ -20,7 +23,6 @@ from day33_boundary_and_invalid_cases import check_duplicate_id
     except ValueError:
         assert True
 '''
-import pytest
 
 def test_negative_minutes_regression():
     # Negative study minutes should be rejected

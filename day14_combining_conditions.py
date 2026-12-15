@@ -11,3 +11,4 @@ if study_minutes >= 0 and topic.strip() != '':
     print("The study session is valid.")
 else:
     print("The study session is invalid.")
+    

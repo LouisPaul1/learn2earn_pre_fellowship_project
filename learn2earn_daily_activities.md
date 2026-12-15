@@ -1507,7 +1507,7 @@ cachedir: .pytest\_cache
 
 rootdir: C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects
 
-collected 5 items                                                                                                                                                           
+collected 5 items
 
 
 
@@ -1525,7 +1525,7 @@ test\_day33\_boundary\_and\_invalid\_cases.py::test\_check\_duplicate\_id PASSED
 
 ============================================================================ 5 passed in 0.61s =============================================================================
 
-PS C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects> 
+PS C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects>
 
 
 
@@ -1559,7 +1559,7 @@ my regression test and evidence that the suite passes.
 
 
 
-PS C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects> python -m pytest -v                                                                                                   
+PS C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects> python -m pytest -v
 
 =========================================================================== test session starts ============================================================================
 
@@ -1569,7 +1569,7 @@ cachedir: .pytest\_cache
 
 rootdir: C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects
 
-collected 5 items                                                                                                                                                           
+collected 5 items
 
 
 
@@ -1597,13 +1597,13 @@ test\_day33\_boundary\_and\_invalid\_cases.py::test\_check\_duplicate\_id PASSED
 
 &#x20;       assert target\_achieved(61, 60) == True
 
->       assert target\_achieved(-1, 60) == False
+>       assert target\\\\\\\_achieved(-1, 60) == False
 
 &#x20;              ^^^^^^^^^^^^^^^^^^^^^^^
 
 fixed:
 
-PS C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects> python -m pytest -v                                                                                                   
+PS C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects> python -m pytest -v
 
 =========================================================================== test session starts ============================================================================
 
@@ -1613,7 +1613,7 @@ cachedir: .pytest\_cache
 
 rootdir: C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects
 
-collected 6 items                                                                                                                                                           
+collected 6 items
 
 
 
@@ -1633,7 +1633,7 @@ test\_day33\_boundary\_and\_invalid\_cases.py::test\_check\_duplicate\_id PASSED
 
 ============================================================================ 6 passed in 0.08s =============================================================================
 
-PS C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects> 
+PS C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects>
 
 
 
@@ -1815,7 +1815,7 @@ I rewrote three vague questions into clear and specific prompts for a Python beg
 
 
 
-**Day 39** 
+**Day 39**
 
 **AI as a Socratic Tutor:**
 
@@ -1993,7 +1993,7 @@ I presented a small Python function that was expected to count zero as a valid s
 
 
 
-**Day 41** 
+**Day 41**
 
 **AI-Assisted Test Design:**
 
@@ -2018,13 +2018,13 @@ My predictions and the AI suggestions matched the expected results of my functio
 |Case 3|"    "|Invalid(False)|Invalid(False)|Invalid(False)|
 |Case 4|"L02"|Valid(True)|Valid(True)|Valid(True)|
 |Case 5|" L01  "|Valid(True)|Valid after removing spaces|Valid(True)|
-|Case 6 |"l01"|Valid|Valid|Valid(True)|
+|Case 6|"l01"|Valid|Valid|Valid(True)|
 
 
 
 Day 42
 
-Checkpoint: 
+Checkpoint:
 
 Responsible AI Assessment
 
@@ -2207,4 +2207,837 @@ This exercise helped me understand the difference between staging changes and co
 **Branches and Small Changes:**
 
 A branch lets you work on a change separately. Smaller commits are easier to review and undo.
+
+**Knowledge Check**
+
+1. What problem does branching solve?
+
+Branching allows me to work on a new feature or improvement without making direct changes to the main branch. It helps me experiment, test and develop changes safely before deciding whether to merge them.
+2. How would you describe the feature in a review request?
+I added a calculate\_total() function that accepts a list of study session minutes, calculates the total using a loop and returns the result. I tested the function with sample study data and confirmed that it produces the expected total of 90 minutes.
+
+
+
+
+
+**Day 46
+Documenting a Project:**
+A README tells another developer what a project does and how to run or test it.
+it is a practical guide for the next person who opens your project. The most important sections are what it does, how to set it up, how to run it and what to expect. Specific instructions beat lengthy descriptions.
+
+**Knowledge Check:**
+
+1\. What is the minimum information a stranger needs to run your work?
+
+A stranger needs to know the purpose of the program, the required Python version, the filename, how to run it, what input to provide and what output to expect.
+
+
+
+2\. Why include an example result?
+
+An example result helps users understand how the program should behave. It also allows them to compare their own output with the expected result and identify possible errors.
+
+
+
+**Day 47**
+
+**Giving Useful Feedback**
+
+Effective code review focuses on a specific behaviour and a reproducible example, not the author's character.
+
+it is a conversation about behaviour, clarity and assumptions of a program. Useful feedback includes a concrete example and a constructive suggestion. It is not a judgement of the person's intelligence or effort.
+
+**Knowledge Check:**
+
+1\. What evidence makes feedback useful?
+
+Useful feedback is supported by specific examples, test results or observed behaviour. It explains what happened, why it matters and how the code could be improved.
+
+
+
+2\. How can you respond respectfully when you disagree with a reviewer?
+
+I would explain my thoughts calmly, provide evidence from my code or test results, and ask the reviewer to clarify their concern. I would remain open to suggestions and focus on improving the program rather than arguing.
+
+
+
+I performed a self review of my Python running total program.
+
+My first observation was that the program correctly ignores negative values and prevents them from affecting the running total. I confirmed this by checking how the value -4 was handled.
+
+
+
+My second observation was that the program uses `enumerate()` and a formatted table to display each step clearly. This makes it easier to understand and verify the calculation.
+
+
+
+I am improving my program by placing the calculation inside a reusable function called calculate\_total(). This would make the code easier to test and use with different lists.
+
+&#x20;constructive feedback indeed should be specific, supported by evidence and focused on practical improvements.
+
+A good code review helps identify what works well, what can be improved and how to make code clearer and more reliable.
+
+
+
+
+
+**Day 48**
+
+**Checkpoint:**
+
+**Collaboration Exercise**
+
+Collaboration combines clear ownership, communication, tests and a reviewable result. It effectively means agreeing on the goal, defining interfaces, documenting what changed and checking that pieces still work together. Even a solo learner can practise these habits through a written plan and self review.
+
+
+
+My Plan
+
+I worked independently on improving my Python study-session analyzer.
+
+\- Developer: Write and improve the function.
+
+\- Tester: Test different inputs and verify the results.
+
+\- Reviewer: Check the code and identify possible improvements.
+
+As a solo writer I performed all the task roles myself.
+
+
+
+&#x20;my code before improvement:
+
+values = \[10, 15, -4, 20]
+
+total = 0
+
+
+
+print("Step | Value | Action          | Total")
+
+print("-----|-------|-----------------|------")
+
+print(f"{0:^4} | {'-':^5} | {'start':^15} | {total:^5}")
+
+
+
+for step, value in enumerate(values, start=1):
+
+&#x20;   if value < 0:
+
+&#x20;       action = "ignored negative"
+
+&#x20;   else:
+
+&#x20;       total += value
+
+&#x20;       action = "added"
+
+
+
+&#x20;   print(f"{step:^4} | {value:^5} | {action:^15} | {total:^5}")
+
+
+
+**Improved version with a function:**
+
+
+
+def calculate\_total(values):
+
+&#x20;   total = 0
+
+&#x20;   print("Step | Value | Action          | Total")
+
+&#x20;   print("-----|-------|-----------------|------")
+
+&#x20;   print(f"{0:^4} | {'-':^5} | {'start':^15} | {total:^5}")
+
+
+
+&#x20;   for step, value in enumerate(values, start=1):
+
+&#x20;       if value < 0:
+
+&#x20;           action = "ignored negative"
+
+&#x20;       else:
+
+&#x20;           total += value
+
+&#x20;           action = "added"
+
+
+
+&#x20;       print(f"{step:^4} | {value:^5} | {action:^15} | {total:^5}")
+
+&#x20;   return total
+
+\# Example usage
+
+values = \[10, 15, -4, 20]
+
+total = calculate\_total(values)
+
+print(f"Final total: {total}")
+
+
+
+Review Notes:
+
+&#x20;1: The program correctly ignores negative values without changing the running total.
+
+
+
+&#x20;2: The table clearly displays each step, the value processed, the action taken and the running total.
+
+
+
+I improved and added a reusable calculate\_total() function and a return total statement so the final result can be reused with different lists.
+
+
+
+**Knowledge Check:**
+
+1\. Why agree on a data format first?
+
+when we work in peers, it is necessary to agree on data format to enable and ensure everyone uses the same structure and field names, reduce confusion and prevent integration errors.
+
+
+
+2\. What should happen if a teammate is temporarily unavailable?
+
+The team should communicate the delay, document the progress, review task ownership and arrange support or temporary reassignment if necessary.
+
+
+
+**Module 9**
+
+**Days 49 to 54**
+
+**Files, Persistence and Project Design**
+
+
+
+**Day 49**
+
+**Reading and Writing Text Files:**
+
+Information in variables disappears when a program ends. Files allow information to persist.
+
+Programs normally lose in memory variables when they stop. A text file persists information on disk so a later run can access it. Opening a file with a context manager helps close it reliably after reading or writing.
+
+
+
+**Knowledge Check:**
+
+1\. What remains after the program exits?
+
+The information saved in the text file remains on disk, even after the program stops. Variables stored only in memory are normally lost.
+
+
+
+2\. When might write mode accidentally erase data?
+
+Write mode "w" can erase existing file content when the file is opened. If I want to preserve existing content and add new information, I can use append mode "a".
+
+
+
+**Day 50**
+
+**Representing Data with JSON:**
+
+JSON is a text format for storing objects and lists that Python can map to dictionaries and lists. it represents lists, dictionaries, strings, numbers and booleans in a portable text format. Python's json module can save and load these structures. Data should contain only fields needed by the application.
+
+
+
+**Knowledge check:**
+
+1\. Why is JSON useful for a small project?
+
+JSON helps store and share data in a format that other programs can understand.
+
+
+
+2\. How is a JSON file different from a live Python variable?
+
+A Python variable exists while the program is running, while a JSON file saves data so it can be loaded again after the program closes.
+
+
+
+**Day 51**
+
+**Safe Data Loading and Saving:**
+
+File operations can fail. Missing files, malformed JSON and accidental overwrites deserve deliberate handling. A missing file is not the same as a damaged file. On a first run, missing data may reasonably mean 'start empty'; malformed JSON may require stopping safely so no data is lost. Never silently overwrite a file you cannot read.
+
+**Knowledge check:**
+
+1\. Why should these two errors be handled differently?
+
+A missing file can start with an empty list, but damaged JSON may contain important data that should be protected.
+
+
+
+2\. How can you demonstrate that damaged data was preserved?
+
+Make the JSON file invalid, run the program, and check that the error message appears without overwriting the file.
+
+I created load\_data() and save\_data() functions to handle JSON files. If the file is missing, the program starts with an empty list. If the JSON file is damaged, it displays an error and returns None without overwriting the file. This helps protect saved data.
+
+
+
+**Day 52**
+
+**Validating Records:**
+
+Data checks protect the logic of a program. Validate non empty names, positive targets and non negative minutes before saving. Validation protects the rules of a project. It should happen before saving and must use consistent requirements. Define the shape of a valid record before writing the validation function.
+
+
+
+**Knowledge check:**
+
+Which fields are missing from the bad example?
+
+The topic and date fields are missing. The learner ID is present, but the minutes are negative.
+
+
+
+Why should validation happen before file writing?
+
+Record Validation helps maintain reliable records and prevents incorrect or incomplete data from being saved.
+
+
+
+**Day 53**
+
+**Summaries and Progress Report:**
+
+A report turns raw records into useful information. Compute totals from the source records rather than entering them manually.
+
+
+
+Knowledge check
+
+What could cause division by zero?
+
+A target of zero would cause division by zero. That is why we check the target first. 
+
+&#x20;'if target <= 0:
+
+&#x20;       return "Invalid target: Target must be a positive integer." '
+
+
+
+2\. Why should totals be calculated from saved sessions each time?
+
+To ensure the report uses actual session records instead of manually entered totals.
+
+I created a calculate\_progress() function to calculate total study minutes and progress percentages. I tested three fictional learners, including one with no study sessions. The program correctly returned zero minutes for that learner and calculated progress for the others.
+
+
+
+**Day 54**
+
+**Milestone**
+
+**Project Brief: Plan StudyCircle:**
+
+A project plan becomes manageable when you know its users, rules, data, features and tests. Before beginning a project, define the user, problem, minimum features, data fields, invalid cases and success tests. A one-page plan prevents spending all your effort on a menu while ignoring correctness.
+
+
+
+&#x20;StudyCircle Project Specification
+
+
+
+
+
+StudyCircle is a simple Python application that helps learners record study sessions, set learning goals and monitor their learning progress.
+
+
+
+&#x20;**Menu Options**
+
+The program will have six main menu options:
+
+
+
+\- Add learner.
+
+\- Set learning goal.
+
+\- Record study session.
+
+\- View learner progress.
+
+\- View group summary.
+
+\- Exit program.
+
+
+
+&#x20;**Sample Records**
+
+
+
+Learner Record
+
+```python
+
+{"id": "L01", "name": "Ada", "target": 100}
+
+```
+
+
+
+Session Record
+
+```python
+
+{
+
+&#x20;   "learner\_id": "L01",
+
+&#x20;   "topic": "Python",
+
+&#x20;   "date": "2026-12-14",
+
+&#x20;   "minutes": 30
+
+}
+
+```
+
+
+
+&#x20;**Persistence Approach**
+
+
+
+I intend to use Python's JSON module to save and retrieve learner records and study sessions.
+
+\- `learners.json` will store learner information.
+
+\- `sessions.json` will store study session information.
+
+This will ensure that saved information remains available after the program closes and restarts.
+
+
+
+&#x20;**Acceptance Tests**
+
+\- Adding a learner with valid details should save the learner successfully.
+
+\- Adding a learner with an existing ID should display an error.
+
+\- Entering a zero or negative learning target should be rejected.
+
+\- Recording a session with negative minutes should be rejected.
+
+\- Recording a session for an unknown learner should be rejected.
+
+\- Viewing progress should display the correct total study minutes and percentage.
+
+\- A learner without study sessions should have zero study minutes.
+
+\- Restarting the program should retain previously saved records.
+
+
+
+&#x20;**Validation Rules**
+
+\- Learner IDs must be unique.
+
+\- Names and topics must not be empty.
+
+\- Learning targets must be positive integers.
+
+\- Study minutes must be non-negative integers.
+
+\- Dates must follow YYYY-MM-DD format.
+
+\- Every session must belong to a registered learner.
+
+
+
+The project will be considered successful when users can add learners, set goals, record sessions, view individual progress and group summaries, and retrieve saved records after restarting the program.
+
+I did the review of this plan based on my current understanding of Python, functions, dictionaries, JSON storage and data validation.
+
+
+
+**Knowledge check:**
+
+Which features are necessary for the first working version?
+
+Adding learners, setting goals, recording sessions, viewing progress, group summaries and saving records.
+
+
+
+What is one attractive feature that should be postponed?
+
+A mobile application, because the priority is to complete and test the basic Python application first.
+
+
+
+**Day 55**
+
+**Set Up the Application:**
+
+Start with a working skeleton before adding features. A clear menu and data model are enough for the first version.
+
+A project skeleton should run before it is feature-complete. A minimal menu, a main entry point and a clear data model let you add one working feature at a time. Early successful runs reduce debugging complexity.
+
+
+
+**Knowledge check:**
+
+Why is a running skeleton useful?
+
+It gives room for and allows me initiate and establish a working foundation for my program. I can then add and test each feature one at a time without building the entire application at once.
+
+
+
+What happens if the user enters an unknown menu choice?
+
+The program displays an error message and redirect or returns users to the menu because the while loop continues.
+
+
+
+**program`s output:**
+
+===== STUDYCIRCLE =====
+
+1\. Add Learner
+
+2\. Set Goal
+
+3\. Record Session
+
+4\. View Progress
+
+5\. Exit
+
+Enter your choice (1-5): 4
+
+View Progress: Feature under construction.
+
+
+
+===== STUDYCIRCLE =====
+
+1\. Add Learner
+
+2\. Set Goal
+
+3\. Record Session
+
+4\. View Progress
+
+5\. Exit
+
+Enter your choice (1-5): 5
+
+Thank you for using StudyCircle. Goodbye!
+
+PS C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects> 
+
+
+
+
+
+**Day 56**
+
+**Learners and Goals:**
+
+Each learner needs a unique identifier. Goals should belong to an existing learner and include a positive target. Learners should have stable, unique IDs because names may repeat. A goal belongs to an existing learner, and a target must be a sensible positive number. Check each rule before changing stored data.
+
+
+
+**Knowledge check**:
+
+Why are IDs safer than names?
+
+IDs are safer because each learner has a unique identifier. Two learners can have the same name, but their IDs help the programme identify the correct learner and prevent confusion.
+
+
+
+What part of your code guarantees that duplicates do not appear?
+
+The learner (For) loop 
+
+&#x09;for learner in learners:
+
+&#x20;   if learner\["id"] == learner\_id:
+
+&#x20;       return "Error: Learner ID already exists."
+
+The above confirms whether learner`s ID exist or not before adding the learner with the ID
+
+
+
+**Day 57**
+
+**Sessions and Calculations:**
+
+A session records a learner, topic, date and minutes. Progress totals should be calculated from the session records. Recording a session requires valid data and a known learner. A total is calculated by adding the minutes from relevant sessions; this is a small example of separating data storage from business logic.
+
+
+
+**Knowledge check:**
+
+What happens when a learner has no sessions?
+
+The program returns zero because total\_minutes starts at zero and no session is available to add to it.
+
+
+
+How do you ensure rejected input cannot affect the report?
+
+We perform the validation checks before adding a session to the sessions list.
+
+
+
+**Program output:**
+
+&#x09;PS C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects> \& "C:/Program Files/Python315/python.exe" c:/Users/User/Desktop/practice/Learn2earn\_projects/day57\_sessions\_and\_calculations.py
+
+Learner added successfully.
+
+Learner added successfully.
+
+Learning goal saved successfully.
+
+Learning goal saved successfully.
+
+Session recorded successfully.
+
+Session recorded successfully.
+
+Error: Learner ID not found.
+
+Error: Minutes cannot be negative.
+
+Error: Learner ID cannot be empty.
+
+
+
+===== STUDYCIRCLE PROGRESS =====
+
+
+
+Learner: Ada
+
+Total study minutes: 60
+
+
+
+Learner: Ben
+
+Total study minutes: 0
+
+PS C:\\Users\\User\\Desktop\\practice\\Learn2earn\_projects> 
+
+
+
+**Day 58**
+
+**Make StudyCircle Remember:**
+
+Persist valid records so a user can close the application and continue later. Persistence means the application's important records survive a restart. Loading should happen at startup, saving when the data changes or before a clearly labelled exit. we must also protect data when a file cannot be parsed.
+
+
+
+**Knowledge check:**
+
+How will you prove that a restart preserves data?
+
+I will add fictional learners, goals and sessions, exit the application, run it again and check whether the same records and calculated totals are still available.
+
+
+
+What should happen when saving fails?
+
+The application should display a readable error message, avoid treating the record as successfully saved and preserve the existing file as much as possible. In our implementation, we also remove the unsaved record from the in-memory list.
+
+
+
+**Day 59**
+
+**Test, Review and Document:**
+
+A complete app needs tests and documentation, not only features. it is also necessary to let or invite another person to try unexpected inputs. Documentation and tests turn a working prototype into a handover-ready project. Think like a first-time user: can they install it, choose a command, recover from invalid input and understand the limits?
+
+
+
+**Project: StudyCircle Learning Progress Tracker**
+
+
+
+&#x20;1. Acceptance Tests
+
+
+
+I prepared eight acceptance tests to check whether StudyCircle works correctly.
+
+
+
+Test 1: Add a valid learner.
+
+Expected result: The learner is added successfully.
+
+Actual result: Passed
+
+
+
+Test 2: Add a learner with a blank name.
+
+Expected result: An error message is displayed.
+
+Actual result: Failed
+
+
+
+Test 3: Add a learner with an existing ID.
+
+Expected result: The application rejects the duplicate ID.
+
+Actual result: Failed
+
+
+
+Test 4: Set a goal with zero minutes.
+
+Expected result: The application rejects the invalid target.
+
+Actual result: Failed
+
+
+
+Test 5: Record a session for an unknown learner.
+
+Expected result: An error message is displayed.
+
+Actual result: Failed
+
+
+
+Test 6: Record a session with negative minutes.
+
+Expected result: The application rejects the invalid session.
+
+Actual result: Failed
+
+
+
+Test 7: View progress for a learner without sessions.
+
+Expected result: The total study time is zero minutes.
+
+Actual result: Passed
+
+
+
+Test 8: Restart the application after saving records.
+
+Expected result: Previously saved records are loaded successfully.
+
+Actual result: Passed
+
+
+
+&#x20;2. Important Failure Fixed
+
+
+
+I identified a problem with JSON data storage. I had used append mode ("a") when saving complete JSON lists. This caused multiple JSON lists to be joined together, making the file invalid.
+
+
+
+I fixed the problem by changing the file-writing mode back to "w". I also corrected the affected JSON file so that it contained one valid list of records.
+
+
+
+I checked the JSON structure and restarted the application to confirm that the saved records could be loaded.
+
+
+
+&#x20;**Knowledge Check:**
+
+What did an unfamiliar user find confusing?
+
+An unfamiliar user might find it confusing to know that a learner must be added before setting a learning goal or recording a study session. Clear instructions and error messages would make the application easier to use.
+
+
+
+Which failing test did you fix, and how did you verify the fix?
+
+I fixed the JSON data storage test. The problem occurred because append mode ("a") added a new complete JSON list to the existing list, causing invalid JSON. I changed the saving mode to "w", corrected the JSON file, and checked that the application could load the saved records after restarting.
+
+
+
+&#x20;Documentation and Sample Dataset
+
+I used the previous README file I prepared for Day58 to explaining the project's purpose, features, Python requirements, and instructions for running the application and also prepared sample JSON datasets for learners, goals, and sessions to demonstrate how StudyCircle stores learning information.
+
+
+
+&#x20;AI-Use Disclosure
+
+I used AI assistance for explanations, debugging, code review and afterward, I reviewed the suggestions and used them to improve my understanding of Python, JSON storage, input validation, and testing.
+
+
+
+
+
+**Day 60**
+
+**Milestone**
+
+**Final Demonstration and Readiness Check:**
+
+
+
+**Knowledge Check:**
+
+&#x20;Can you explain the application's data flow without reading every line?
+
+Yes. StudyCircle loads existing records from JSON files when it starts. Users can add learners, set learning goals, and record study sessions. The application validates the information, updates the relevant records, and saves the changes to the JSON files. It then uses the saved information to calculate and display learning progress.
+
+
+
+&#x20;What evidence shows it is ready for another learner to try?
+
+StudyCircle has its main features, input validation, progress calculations, and JSON data storage. I have also prepared acceptance test cases, project documentation, a README, and sample datasets. These provide instructions and checks that another learner can use to try the application and give feedback.
+
+
+
+
+
+**Honest Learning Reflection:**
+
+1\. Most challenging topic
+
+The most challenging part was keeping input validation, data persistence, and progress calculations properly organised. I learned that invalid data should be rejected before it enters the saved records and that progress totals must remain accurate even after restarting the application.
+
+
+
+2\. What went wrong in a test and how I found it
+
+I encountered a JSON storage problem when I used append mode (`"a"`) instead of write mode (`"w"`). This caused multiple JSON lists to be joined together, making the file invalid. I discovered the problem while checking the saved data and corrected it by changing the file-writing mode and repairing the affected JSON file.
+
+
+
+3\. How feedback and review changed my program
+
+Reviewing my code and testing different situations helped me understand the importance of checking inputs before updating or saving records. It also encouraged me to improve error handling, organise my functions more clearly, and provide better instructions in my README file.
+
+
+
+4\. Strongest growth and next skill
+
+My strongest growth is understanding how small, focused functions and proper validation make a program easier to understand, debug, and maintain. My next goal is to practise writing more automated tests and handling additional edge cases as I continue developing my Python programming skills.
+
+
 

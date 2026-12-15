@@ -27,3 +27,5 @@ study_topics = [topic.strip()
 print("Cleaned Study Topics:")
 for i, topic in enumerate(study_topics):
     print(f"{i + 1}. {topic}")
+
+    

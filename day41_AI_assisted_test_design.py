@@ -16,3 +16,4 @@ test_ids = ["L01", "", "   ", "L02", " L01 ", 'l01']
 
 for learner_id in test_ids:
     print(learner_id, validate_learner_id(learner_id))
+    

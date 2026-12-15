@@ -17,3 +17,4 @@ topic_counts = {}
 for itemised, topic in enumerate(normalised_topics):
     topic_counts[topic] = topic_counts.get(topic, 0) + 1
     print(f"Item {itemised + 1}: '{topic}' has been counted. Current counts: {topic_counts}")
+    

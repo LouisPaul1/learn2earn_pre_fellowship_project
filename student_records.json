@@ -1,0 +1,17 @@
+[
+    {
+        "id": "L01",
+        "name": "Ada",
+        "minutes": 30
+    },
+    {
+        "id": "L02",
+        "name": "louis",
+        "minutes": 55
+    },
+    {
+        "id": "L03",
+        "name": "Charlie",
+        "minutes": 70
+    }
+]

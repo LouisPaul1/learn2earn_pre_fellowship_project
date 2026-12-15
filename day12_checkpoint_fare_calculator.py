@@ -9,3 +9,4 @@ if passenger_count <= 0:
 else:
     total_fare = fixed_fare * passenger_count
     print(f"Total cost: ${total_fare}")
+    

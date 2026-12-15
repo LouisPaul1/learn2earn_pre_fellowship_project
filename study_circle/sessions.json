@@ -1,0 +1,33 @@
+
+[
+    {
+        "learner_id": "l01",
+        "topic": "60",
+        "date": "2026-12-14",
+        "minutes": 70
+    },
+    {
+        "learner_id": "l02",
+        "topic": "Functions",
+        "date": "2026-12-14",
+        "minutes": 80
+    },
+    {
+        "learner_id": "l01",
+        "topic": "Data Structure",
+        "date": "2026-12-15",
+        "minutes": 40
+    },
+    {
+        "learner_id": "l02",
+        "topic": "Project Review And Report",
+        "date": "2026-12-25",
+        "minutes": 20
+    },
+    {
+        "learner_id": "l03",
+        "topic": "Project Review And Report",
+        "date": "2026-12-18",
+        "minutes": 30
+    }
+]
