@@ -34,12 +34,15 @@ The project brings together practical skills covered during my pre-fellowship co
 ## 3. Project Files
 
 ```text
-study_circle/
+studycircle_final_project
 ├── main.py
+├── main_beginner.py
 ├── learners.json
 ├── goals.json
 ├── sessions.json
 ├── README.md
+├── final_demonstration_and_readiness_check
+├── TEST_LOG.md
 └── tests/
     └── test_studycircle.py
 ```
